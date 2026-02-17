@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+langchain==0.0.354
+langchain-community
+sentence-transformers
+chromadb
+ollama

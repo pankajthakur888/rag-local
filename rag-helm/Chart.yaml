@@ -1,0 +1,7 @@
+apiVersion: v2
+name: rag
+description: RAG Pipeline with Ollama, Chroma, FastAPI
+type: application
+version: 0.1.0
+appVersion: "1.0"
+

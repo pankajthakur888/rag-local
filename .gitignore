@@ -1,0 +1,90 @@
+# -----------------------
+# Python
+# -----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# -----------------------
+# Environment Variables
+# -----------------------
+.env
+.env.*
+*.env
+
+# -----------------------
+# Logs
+# -----------------------
+logs/
+*.log
+
+# -----------------------
+# Jupyter
+# -----------------------
+.ipynb_checkpoints/
+
+# -----------------------
+# Vector Databases
+# -----------------------
+faiss_index/
+chroma/
+vectorstore/
+db/
+*.faiss
+*.pkl
+
+# -----------------------
+# Embeddings / Model Files
+# -----------------------
+models/
+*.bin
+*.pt
+*.onnx
+
+# -----------------------
+# LLM Cache
+# -----------------------
+.cache/
+.cache/
+
+# -----------------------
+# OS Files
+# -----------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------
+# IDE
+# -----------------------
+.vscode/
+.idea/
+
+# -----------------------
+# Docker
+# -----------------------
+*.tar
+docker-compose.override.yml
+
+# -----------------------
+# Node (if frontend exists)
+# -----------------------
+node_modules/
+dist/
+build/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars
+
+# Provider lock file (optional keep)
+# .terraform.lock.hcl

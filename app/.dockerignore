@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.git
+.gitignore
+terraform
+rag-helm
+node_modules
+*.log
+*.db
+*.sqlite3
+.terraform

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.ragApi.replicas }}
+  selector:
+    matchLabels:
+      app: rag-api
+  template:
+    metadata:
+      labels:
+        app: rag-api
+    spec:
+      containers:
+        - name: rag-api
+          image: "{{ .Values.ragApi.image }}:{{ .Values.ragApi.tag }}"
+          imagePullPolicy: Always
+          ports:
+            - containerPort: {{ .Values.ragApi.port }}
+          env:
+            - name: OLLAMA_BASE_URL
+              value: "http://ollama:{{ .Values.ollama.port }}"
+            - name: CHROMA_URL
+              value: "http://chroma:{{ .Values.chroma.port }}"
+            - name: OLLAMA_MODEL
+              value: "{{ .Values.ollama.model }}"

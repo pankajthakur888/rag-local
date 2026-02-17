@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chroma
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.chroma.replicas }}
+  selector:
+    matchLabels:
+      app: chroma
+  template:
+    metadata:
+      labels:
+        app: chroma
+    spec:
+      containers:
+        - name: chroma
+          image: {{ .Values.chroma.image }}
+          ports:
+            - containerPort: {{ .Values.chroma.port }}
+          env:
+            - name: PERSIST_DIRECTORY
+              value: /chroma-data
+          command: ["chroma"]
+          args:
+            - run
+            - --host
+            - 0.0.0.0
+            - --port
+            - "{{ .Values.chroma.port }}"
+          volumeMounts:
+            - name: chroma-data
+              mountPath: /chroma-data
+      volumes:
+        - name: chroma-data
+          persistentVolumeClaim:
+            claimName: chroma-pvc
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: chroma
+#   namespace: {{ .Values.namespace }}
+# spec:
+#   replicas: {{ .Values.chroma.replicas }}
+#   selector:
+#     matchLabels:
+#       app: chroma
+#   template:
+#     metadata:
+#       labels:
+#         app: chroma
+#     spec:
+#       containers:
+#         - name: chroma
+#           image: {{ .Values.chroma.image }}
+#           imagePullPolicy: IfNotPresent
+#           ports:
+#             - containerPort: {{ .Values.chroma.port }}
+#           env:
+#             - name: PERSIST_DIRECTORY
+#               value: /chroma-data
+#           command: ["chroma"]
+#           args:
+#             - "run"
+#             - "--host"
+#             - "0.0.0.0"
+#             - "--port"
+#             - "{{ .Values.chroma.port }}"
+#           volumeMounts:
+#             - name: chroma-data
+#               mountPath: /chroma-data
+#       volumes:
+#         - name: chroma-data
+#           emptyDir: {}

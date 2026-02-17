@@ -1,0 +1,19 @@
+#namespace: {{ .Values.namespace }}
+namespace: rag
+
+chroma:
+  image: chromadb/chroma
+  port: 8000
+  replicas: 1
+
+ollama:
+  image: ollama/ollama
+  port: 11434
+  replicas: 1
+  model: llama3
+
+ragApi:
+  image: pankajthakur888/rag-api
+  tag: local
+  port: 8000
+  replicas: 1
